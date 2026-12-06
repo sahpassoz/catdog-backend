@@ -1,15 +1,11 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using catdog_backend_domain.models;
+using catdog_backend_domain.Dtos;
 
 namespace catdog_backend_domain.services
 {
     public interface IEntidadeService
     {
-
-        public void SalvarEntidade(Entidade entidade);
-        
+        Task<List<EntidadeDto>> ListarAsync(CancellationToken ct = default);
+        Task<EntidadeDto> ObterPorIdAsync(int id, CancellationToken ct = default);
+        Task<EntidadeDto> CriarAsync(EntidadeCreateDto dto, CancellationToken ct = default);
     }
 }

@@ -1,31 +1,28 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
+using catdog_backend_domain.Dtos;
 using catdog_backend_domain.services;
-using catdog_backend_domain.models;
-using catdog_backend_domain;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace catdog_backend_api.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/tipos-evento")]
     public class TipoEventoController : ControllerBase
     {
+        private readonly ITipoEventoService _tipoEventoService;
 
-        private Context _context;
-
-        public TipoEventoController(Context context)
+        public TipoEventoController(ITipoEventoService tipoEventoService)
         {
-            _context = context;
+            _tipoEventoService = tipoEventoService;
         }
 
-
-         [HttpGet]
-        public IActionResult Get()
+        [HttpGet]
+        [AllowAnonymous]
+        [ProducesResponseType(typeof(List<TipoEventoDto>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<TipoEventoDto>>> Get(CancellationToken ct)
         {
-            return Ok( _context.TipoEvento.ToList());
+            var tipos = await _tipoEventoService.ListarAsync(ct);
+            return Ok(tipos);
         }
     }
 }
